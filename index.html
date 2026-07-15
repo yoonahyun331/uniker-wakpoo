@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WAKPOO History</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" aria-label="WAKPOO 기록 화면 프로토타입">
+      <section class="phone" data-screen="history">
+        <div class="status-bar" aria-hidden="true">
+          <span class="status-time">9:41</span>
+          <span class="dynamic-island"></span>
+          <span class="status-icons">
+            <span class="signal-bars"><i></i><i></i><i></i></span>
+            <span class="wifi-mark"></span>
+            <span class="battery-mark"></span>
+          </span>
+        </div>
+
+        <section class="history-screen" aria-labelledby="history-title">
+          <header class="history-header">
+            <div>
+              <h1 id="history-title">Crush History</h1>
+              <p>
+                <span>오늘 부셔버린 왁뿌</span>
+                <strong id="today-crushed">2개</strong>
+                <span>/ 7개</span>
+              </p>
+            </div>
+            <button class="icon-button archive-trigger" type="button" aria-label="왁뿌 아카이브 열기">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 5.5A2.5 2.5 0 0 1 7.5 3h9A2.5 2.5 0 0 1 19 5.5v9a2.5 2.5 0 0 1-2.5 2.5H11l-4.4 3.2A1 1 0 0 1 5 19.4V5.5Z" />
+                <path d="M8 7h8M8 10h8M8 13h5" />
+              </svg>
+            </button>
+          </header>
+
+          <section class="stats-zone" aria-label="통계 카드">
+            <button class="carousel-control prev" type="button" aria-label="이전 통계 카드">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 6 9 12l6 6" />
+              </svg>
+            </button>
+            <div class="stats-carousel" id="stats-carousel"></div>
+            <button class="carousel-control next" type="button" aria-label="다음 통계 카드">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m9 6 6 6-6 6" />
+              </svg>
+            </button>
+            <div class="carousel-dots" id="carousel-dots" aria-hidden="true"></div>
+          </section>
+
+          <section class="time-log" aria-labelledby="time-log-title">
+            <h2 id="time-log-title">Time Log</h2>
+            <ol class="timeline" id="timeline-list"></ol>
+          </section>
+        </section>
+
+        <nav class="bottom-nav" aria-label="하단 탭">
+          <button class="nav-item active" type="button" aria-label="기록" data-nav="history">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="5" y="4" width="14" height="16" rx="2" />
+              <path d="M8 8h8M8 12h8M8 16h5" />
+            </svg>
+          </button>
+          <button class="nav-item primary" type="button" aria-label="뽀모도로 모드" data-nav="pomodoro">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="13" r="7" />
+              <path d="M9 2h6M12 6v3M16.5 8.5l1.7-1.7" />
+            </svg>
+          </button>
+          <button class="nav-item" type="button" aria-label="Team">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM16 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM3.5 19a4.5 4.5 0 0 1 9 0M12.5 18.5a3.8 3.8 0 0 1 7.5 0" />
+            </svg>
+          </button>
+        </nav>
+
+        <div class="home-indicator" aria-hidden="true"></div>
+      </section>
+
+      <section class="phone pomodoro-screen" data-screen="pomodoro" aria-labelledby="pomodoro-title" hidden>
+        <div class="status-bar" aria-hidden="true">
+          <span class="status-time">9:41</span>
+          <span class="dynamic-island"></span>
+          <span class="status-icons">
+            <span class="signal-bars"><i></i><i></i><i></i></span>
+            <span class="wifi-mark"></span>
+            <span class="battery-mark"></span>
+          </span>
+        </div>
+
+        <button class="focus-close" type="button" aria-label="집중 화면 나가기">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
+
+        <section class="focus-content">
+          <div class="focus-heading">
+            <p>현재 집중할 Todo</p>
+            <h1 id="pomodoro-title">STAY<br />FOCUSED!</h1>
+            <strong id="focus-todo-title">UNIKER 2주차 과제 정리</strong>
+          </div>
+
+          <div class="focus-orb" aria-label="집중 타이머">
+            <div class="focus-progress" aria-hidden="true"></div>
+            <div class="focus-wakpoo" aria-hidden="true"></div>
+            <time id="focus-time" datetime="PT25M">25:00</time>
+          </div>
+
+          <p class="focus-status" id="focus-status">
+            <span aria-hidden="true">●</span>
+            왁뿌가 집중 시간을 기다리고 있어요.
+          </p>
+
+          <div class="focus-controls" aria-label="뽀모도로 제어">
+            <button class="focus-action primary-action" type="button" data-focus-action="start">시작</button>
+            <button class="focus-action" type="button" data-focus-action="pause" disabled>일시정지</button>
+            <button class="focus-action" type="button" data-focus-action="resume" disabled>이어서 하기</button>
+            <button class="focus-action ghost-action" type="button" data-focus-action="stop" disabled>집중 종료</button>
+          </div>
+        </section>
+
+        <div class="focus-exit-dim" id="focus-exit-dim" hidden></div>
+        <article class="focus-exit-modal" id="focus-exit-modal" aria-labelledby="focus-exit-title" hidden>
+          <h2 id="focus-exit-title">정말 나가시겠어요?</h2>
+          <p>지금 나가면 집중 미션에 실패하며, 이번 왁뿌를 획득할 수 없어요.</p>
+          <button class="modal-button leave" type="button" data-exit-action="leave">나가기</button>
+          <button class="modal-button continue" type="button" data-exit-action="continue">이어서 하기</button>
+        </article>
+
+        <div class="home-indicator" aria-hidden="true"></div>
+      </section>
+
+      <section class="phone archive-screen" data-screen="archive" aria-labelledby="archive-title" hidden>
+        <div class="status-bar" aria-hidden="true">
+          <span class="status-time">9:41</span>
+          <span class="dynamic-island"></span>
+          <span class="status-icons">
+            <span class="signal-bars"><i></i><i></i><i></i></span>
+            <span class="wifi-mark"></span>
+            <span class="battery-mark"></span>
+          </span>
+        </div>
+
+        <header class="archive-header">
+          <h1 id="archive-title">왁뿌볼 아카이브</h1>
+          <button class="close-button" type="button" aria-label="기록 화면으로 돌아가기">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </header>
+
+        <section class="archive-summary" aria-label="왁뿌 아카이브 요약">
+          <p><strong id="archive-total">58</strong><span>개</span></p>
+          <span>획득한 왁뿌를 눌러 그날의 기록을 확인해보세요.</span>
+        </section>
+
+        <section class="wakpoo-field" id="wakpoo-field" aria-label="획득한 왁뿌 목록"></section>
+
+        <article class="wakpoo-detail" id="wakpoo-detail" aria-live="polite" hidden>
+          <button class="detail-back" type="button" aria-label="아카이브 목록으로 돌아가기">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M15 6 9 12l6 6" />
+            </svg>
+          </button>
+          <div class="detail-orb" aria-hidden="true"></div>
+          <div>
+            <span id="detail-date">2026년 7월 13일</span>
+            <h2 id="detail-title">전공 책 3챕터 요약 정리하기</h2>
+            <dl>
+              <div>
+                <dt>집중 시간</dt>
+                <dd id="detail-focus">90분 집중</dd>
+              </div>
+              <div>
+                <dt>카테고리</dt>
+                <dd id="detail-category">학업</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+
+        <div class="archive-dim" id="archive-dim" hidden></div>
+
+        <div class="home-indicator" aria-hidden="true"></div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
